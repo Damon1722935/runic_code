@@ -134,6 +134,25 @@ body::after {
   );
   z-index: -1;
 }
+  
+/* Мини-плеер на обложке */
+.player {
+  margin: 24px auto 0;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 16px;
+  padding: 10px 14px;
+  backdrop-filter: blur(6px);
+}
+.player iframe {
+  border: 0;
+  width: 100%;
+  display: block;
+  .player audio {
+  width: 100%;
+}
+}
 </style>
 </head>
 <body>
@@ -149,6 +168,11 @@ body::after {
   <!-- РЕДАКТИРУЙ: дата рождения -->
   <div class="birthdate">30 · 11 · 1996</div>
   <div class="teaser">Двадцать четыре знака. Три выпали тебе.</div>
+<div class="player">
+  <audio controls preload="none">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+</div>
   <div class="scroll-hint">▾</div>
 </section>
 
