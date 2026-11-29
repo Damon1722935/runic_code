@@ -113,6 +113,27 @@
   .reveal.visible{opacity:1;transform:translateY(0)}
 
   .ornament{text-align:center;color:var(--gold-dim);letter-spacing:.6em;margin:10px 0}
+  /* ФОН: фиксированная картинка на весь экран */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("bg.jpg") center / cover no-repeat;
+  z-index: -2;
+}
+/* Затемняющая вуаль, чтобы текст оставался читаемым */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 15, 22, 0.72) 0%,
+    rgba(12, 15, 22, 0.55) 45%,
+    rgba(7, 9, 14, 0.82) 100%
+  );
+  z-index: -1;
+}
 </style>
 </head>
 <body>
