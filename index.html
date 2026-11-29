@@ -43,6 +43,8 @@
   section{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:90px 24px}
 
   /* ---------- обложка ---------- */
+  <!-- РЕДАКТИРУЙ: всё ниже открывается по кнопке -->
+<div id="secret">
   .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:0}
   .hero .project{font-size:14px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:28px}
   .hero h1{font-size:clamp(42px,8vw,84px);font-weight:400;letter-spacing:.06em}
@@ -152,6 +154,19 @@ body::after {
   .player audio {
   width: 100%;
 }
+}
+  
+/* Скрытая часть сайта: открывается по кнопке */
+#secret {
+  display: none;
+}
+#secret.open {
+  display: block;
+  animation: fadeIn 1.2s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 </style>
 </head>
@@ -297,6 +312,7 @@ body::after {
 
 <div class="footer">Код жизни на рунах · сделано с любовью</div>
 
+  </div>
 <script>
   // выпадение трёх рун после нажатия кнопки
   document.getElementById('reveal-btn').addEventListener('click', function(){
@@ -317,6 +333,22 @@ body::after {
     entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('visible'); io.unobserve(e.target);} });
   },{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  
+// Открываем скрытую часть сайта по кнопке «Разгадать личность»
+(function () {
+  const elems = document.querySelectorAll('button, a, .btn');
+  elems.forEach(function (el) {
+    if (el.textContent && el.textContent.indexOf('Разгадать') !== -1) {
+      el.addEventListener('click', function () {
+        const secret = document.getElementById('secret');
+        if (secret) {
+          secret.classList.add('open');
+          secret.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+  });
+})();
 </script>
 </body>
 </html>
