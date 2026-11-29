@@ -115,32 +115,58 @@
   .ornament{text-align:center;color:var(--gold-dim);letter-spacing:.6em;margin:10px 0}
 
   /* ФОН: фиксированная картинка на весь экран */
-  body::before{
-    content:"";
-    position:fixed;inset:0;
-    background:url("bg-runes.jpg") center / cover no-repeat;
-    z-index:-2;
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("bg-runes.jpg") center / cover no-repeat;
+    z-index: -2;
   }
   /* Затемняющая вуаль, чтобы текст оставался читаемым */
-  body::after{
-    content:"";
-    position:fixed;inset:0;
-    background:linear-gradient(180deg,
-      rgba(12,15,22,.72) 0%,
-      rgba(12,15,22,.55) 45%,
-      rgba(7,9,14,.82) 100%);
-    z-index:-1;
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 15, 22, 0.72) 0%,
+      rgba(12, 15, 22, 0.55) 45%,
+      rgba(7, 9, 14, 0.82) 100%
+    );
+    z-index: -1;
   }
 
   /* Мини-плеер на обложке */
-  .player{margin:24px auto 0;max-width:380px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:10px 14px;backdrop-filter:blur(6px)}
-  .player iframe{border:0;width:100%;display:block}
-  .player audio{width:100%}
+  .player {
+    margin: 24px auto 0;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+    padding: 10px 14px;
+    backdrop-filter: blur(6px);
+  }
+  .player iframe {
+    border: 0;
+    width: 100%;
+    display: block;
+  }
+  .player audio {
+    width: 100%;
+  }
 
   /* Скрытая часть сайта: открывается по кнопке */
-  #secret{display:none}
-  #secret.open{display:block;animation:fadeIn 1.2s ease both}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  #secret {
+    display: none;
+  }
+  #secret.open {
+    display: block;
+    animation: fadeIn 1.2s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 </style>
 </head>
 <body>
@@ -148,179 +174,164 @@
 
 <!-- ОБЛОЖКА -->
 <section class="hero">
-  <!-- РЕДАКТИРУЙ: название проекта -->
   <div class="project">Код жизни на рунах</div>
-  <!-- РЕДАКТИРУЙ: ФИО подруги -->
   <h1>Кошлакова Ольга Олеговна</h1>
   <div class="divider"></div>
-  <!-- РЕДАКТИРУЙ: дата рождения -->
   <div class="birthdate">30 · 11 · 1996</div>
   <div class="teaser">Двадцать четыре знака. Три выпали тебе.</div>
-  <!-- ПЛЕЕР: файл song.mp3 должен лежать в репозитории рядом с index.html -->
   <div class="player">
-<audio controls preload="none">
-  <source src="song.mp3" type="audio/mpeg">
-</audio>
+    <audio controls preload="none">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
   </div>
-  <div class="scroll-hint">▾</div>
+  <div class="scroll-hint">&#9662;</div>
 </section>
 
 <!-- КНОПКА «РАЗГАДАТЬ ЛИЧНОСТЬ» -->
-<section class="gate reveal">
+<section class="gate">
   <h2>Твой код скрыт</h2>
   <p>Рунам можно доверять то, что ты давно о себе знаешь, но боялась произнести вслух. Когда будешь готова — открой.</p>
   <button class="btn" id="reveal-btn">Разгадать личность</button>
 </section>
 
-<!-- ВСЁ НИЖЕ СКРЫТО ДО НАЖАТИЯ КНОПКИ -->
+<!-- РЕДАКТИРУЙ: всё ниже открывается по кнопке -->
 <div id="secret">
 
-  <!-- ВЫПАДЕНИЕ ТРЁХ РУН -->
-  <section id="rune-drop">
-    <div class="rune-card" data-rune="1">
-      <!-- РЕДАКТИРУЙ: символ, название, подписи первой руны -->
-      <div class="rune-symbol">ᚨ</div>
-      <div class="label">руна сущности</div>
-      <div class="rune-name">Ансуз</div>
-      <div class="rune-meaning">Короткая подпись: что эта руна значит в коде.</div>
-    </div>
-    <div class="rune-card" data-rune="2">
-      <!-- РЕДАКТИРУЙ: символ, название, подписи второй руны -->
-      <div class="rune-symbol">ᛉ</div>
-      <div class="label">руна личности</div>
-      <div class="rune-name">Альгиз</div>
-      <div class="rune-meaning">Короткая подпись: что эта руна значит в коде.</div>
-    </div>
-    <div class="rune-card" data-rune="3">
-      <!-- РЕДАКТИРУЙ: символ, название, подписи третьей руны -->
-      <div class="rune-symbol">ᛏ</div>
-      <div class="label">золотая руна</div>
-      <div class="rune-name">Тейваз</div>
-      <div class="rune-meaning">Короткая подпись: что эта руна значит в коде.</div>
-    </div>
-  </section>
-
-  <!-- РАСШИФРОВКА 1 -->
-  <section class="rune-section reveal">
+<!-- ВЫПАДЕНИЕ ТРЁХ РУН -->
+<section id="rune-drop">
+  <div class="rune-card" data-rune="1">
+    <div class="rune-symbol">ᚲ</div>
+    <div class="label">руна сущности</div>
+    <div class="rune-name">Кано</div>
+    <div class="rune-meaning">Твой внутренний огонь — светить, а не сжигать.</div>
+  </div>
+  <div class="rune-card" data-rune="2">
+    <div class="rune-symbol">ᛜ</div>
+    <div class="label">руна личности</div>
+    <div class="rune-name">Ингуз</div>
+    <div class="rune-meaning">Твоя сила роста — то, что ты сеешь, прорастает.</div>
+  </div>
+  <div class="rune-card" data-rune="3">
     <div class="rune-symbol">ᚨ</div>
-    <h2>Ансуз</h2>
-    <div class="role">руна сущности</div>
-    <!-- РЕДАКТИРУЙ: традиционное значение руны -->
-    <h3>Что несёт руна</h3>
-    <p>1–2 предложения о традиционном значении руны: слово, знак, божественное дыхание.</p>
-    <!-- РЕДАКТИРУЙ: главный блок — как руна ложится на её личность -->
-    <h3>Как это ложится на тебя</h3>
-    <p>Конкретные черты и привычки подруги, связанные с этой руной. Пиши «да, это про тебя».</p>
-    <p>Ещё один абзац про неё.</p>
-  </section>
+    <div class="label">золотая руна</div>
+    <div class="rune-name">Ансуз</div>
+    <div class="rune-meaning">Твой талисман — слово. С ним тебе везёт.</div>
+  </div>
+</section>
 
-  <!-- РАСШИФРОВКА 2 -->
-  <section class="rune-section reveal">
-    <div class="rune-symbol">ᛉ</div>
-    <h2>Альгиз</h2>
-    <div class="role">руна личности</div>
-    <h3>Что несёт руна</h3>
-    <p>1–2 предложения о традиционном значении руны.</p>
-    <h3>Как это ложится на тебя</h3>
-    <p>Конкретные черты и привычки подруги, связанные с этой руной.</p>
-    <p>Ещё один абзац про неё.</p>
-  </section>
+<!-- РАСШИФРОВКА 1: КАНО -->
+<section class="rune-section reveal">
+  <div class="rune-symbol">ᚲ</div>
+  <h2>Кано</h2>
+  <div class="role">руна сущности</div>
+  <h3>Что несёт руна</h3>
+  <p>Кано означает «факел». Это руна света, который не сжигает, а освещает: творческой энергии, ясности, способности раскрывать себя и видеть суть вещей там, где другие видят только темноту.</p>
+  <h3>Как это ложится на тебя</h3>
+  <p>Твоя сущность — тёплый огонь. Ты одна из тех, рядом с кем становится светлее и спокойнее: люди интуитивно тянутся к твоему теплу, даже когда сами не понимают почему. Твоя сила — не в том, чтобы кричать о себе, а в том, чтобы мягко высвечивать правду: в людях, в ситуациях, в чувствах.</p>
+  <p>Ты умеешь разглядеть в человеке то, что он сам в себе ещё не заметил. Это не случайность — это твоя природа. Просто помни: факелу не нужно доказывать, что он горит. Он горит — и этого достаточно.</p>
+</section>
 
-  <!-- РАСШИФРОВКА 3 -->
-  <section class="rune-section reveal">
-    <div class="rune-symbol">ᛏ</div>
-    <h2>Тейваз</h2>
-    <div class="role">золотая руна</div>
-    <h3>Что несёт руна</h3>
-    <p>1–2 предложения о традиционном значении руны.</p>
-    <h3>Как это ложится на тебя</h3>
-    <p>Конкретные черты и привычки подруги, связанные с этой руной.</p>
-    <p>Ещё один абзац про неё.</p>
-  </section>
+<!-- РАСШИФРОВКА 2: ИНГУЗ -->
+<section class="rune-section reveal">
+  <div class="rune-symbol">ᛜ</div>
+  <h2>Ингуз</h2>
+  <div class="role">руна личности</div>
+  <h3>Что несёт руна</h3>
+  <p>Ингуз — руна бога Инга, знак плодородия, завершённого цикла и созревшего плода. Она говорит о накопленной силе, которая готова перейти в результат: всё, что зрело внутри, приходит время собрать.</p>
+  <h3>Как это ложится на тебя</h3>
+  <p>Как личность ты — человек роста. Ты не стоишь на месте никогда: даже когда кажется, что ты просто живёшь, внутри что-то зреет и вызревает в новый уровень. Ты умеешь доводить начатое до плода — и в делах, и в отношениях. Вокруг тебя люди будто начинают расти сами: рядом с тобой им хочется становиться лучше.</p>
+  <p>Твоя особенность — завершённость: ты не бросаешь на середине то, что важно. И когда ты решила, что пришло время перемен, — они приходят. Обычно раньше, чем все ожидают.</p>
+</section>
 
-  <!-- СВЯЗКА ТРЁХ РУН -->
-  <section class="weave reveal">
-    <h2>Как три руны работают вместе</h2>
-    <div class="ornament">✦ ✦ ✦</div>
-    <p>Напиши здесь, как сущность и личность дополняют друг друга, а золотая руна усиливает обе. Это самый сильный блок — заполни его в последнюю очередь.</p>
-    <p class="punch">Руна сложилась. Осталось прочитать себя до конца.</p>
-  </section>
+<!-- РАСШИФРОВКА 3: АНСУЗ -->
+<section class="rune-section reveal">
+  <div class="rune-symbol">ᚨ</div>
+  <h2>Ансуз</h2>
+  <div class="role">золотая руна</div>
+  <h3>Что несёт руна</h3>
+  <p>Ансуз — руна Одина, руна слова, знака и послания. Древние считали её даром божественного дыхания: вдохновением, мудростью, переданной через речь. Это талисман тех, кто меняет мир — разговором.</p>
+  <h3>Как это ложится на тебя</h3>
+  <p>Твоя золотая руна обещает удачу через слово. Тебе везёт, когда ты говоришь: честно, вовремя, от сердца. Слова, которые ты произносишь людям, остаются с ними надолго — это твоя суперсила, и она сильнее, чем ты думаешь.</p>
+  <p>Когда сомневаешься в решении — говори вслух: Ансуз подсказывает, что ответ придёт в разговоре, в неожиданном послании, в чьей-то фразе, которая окажется именно той. Твой талисман на этот год — простая вещь: сказать то, что давно хотела сказать. Кому угодно. Даже себе.</p>
+</section>
 
-  <!-- РАЗБОР ПО БЛОКАМ -->
-  <section class="blocks reveal">
-    <h2>Разбор по блокам</h2>
-    <div class="block-item">
-      <div class="tag">блок первый</div>
-      <h3>Характер</h3>
-      <p>Текст про её характер.</p>
-    </div>
-    <div class="block-item">
-      <div class="tag">блок второй</div>
-      <h3>Сильные стороны</h3>
-      <p>Текст про сильные стороны.</p>
-    </div>
-    <div class="block-item">
-      <div class="tag">блок третий</div>
-      <h3>Теневая сторона</h3>
-      <p>Текст про теневую сторону — мягко и с любовью.</p>
-    </div>
-    <div class="block-item">
-      <div class="tag">блок четвёртый</div>
-      <h3>Что стоит принять в себе</h3>
-      <p>Текст про принятие.</p>
-    </div>
-    <div class="block-item">
-      <div class="tag">блок пятый</div>
-      <h3>Пожелание на год</h3>
-      <p>Текст-пожелание.</p>
-    </div>
-  </section>
+<!-- СВЯЗКА ТРЁХ РУН -->
+<section class="weave reveal">
+  <h2>Как три руны работают вместе</h2>
+  <div class="ornament">&#10022; &#10022; &#10022;</div>
+  <p>У тебя редкая связка: огонь, рост и слово. Кано даёт тебе свет — внутренний, не для показа. Ингуз превращает этот свет в движение: ты не стоишь на месте, ты зреешь, растёшь и тянешь за собой тех, кто рядом. А Ансуз соединяет первое и второе: она учит тебя говорить о том, что ты видишь и чувствуешь.</p>
+  <p>Без Ансуз Кано был бы просто тёплым человеком, а Ингуз — просто упорным. Вместе же получается формула: ты светишь, растёшь — и умеешь об этом сказать так, что свет становится заметным другим.</p>
+  <p class="punch">«То, что во мне горит, прорастает и находит слова».</p>
+</section>
 
-  <!-- СЮРПРИЗ -->
-  <section class="surprise reveal">
-    <h2>Код прочитан. Осталось последнее…</h2>
-    <button class="btn" id="letter-btn">Открыть письмо</button>
-    <div class="letter" id="letter">
-      <!-- РЕДАКТИРУЙ: твоё личное послесловие -->
-      <p>Здесь будет твоё письмо подруге.</p>
-      <p class="sign">— от меня</p>
-    </div>
-  </section>
+<!-- РАЗБОР ПО БЛОКАМ -->
+<section class="blocks reveal">
+  <h2>Разбор по блокам</h2>
+  <div class="block-item">
+    <div class="tag">блок первый</div>
+    <h3>Характер</h3>
+    <p>Ты — тёплый огонь с упорством роста. Мягкая снаружи, собранная внутри: за твоей добротой стоит стержень, и те, кто принял мягкость за слабость, обычно узнают об этом первым же сюрпризом. Ты честная — иногда честнее, чем людям удобно слышать, но всегда по-своему бережно. В тебе есть редкое сочетание: ты умеешь и сопереживать, и не растворяться в чужих проблемах.</p>
+  </div>
+  <div class="block-item">
+    <div class="tag">блок второй</div>
+    <h3>Сильные стороны</h3>
+    <p>Твоя главная сила — видеть людей насквозь: ты замечаешь то, что другие прячут, и умеешь об этом сказать так, что человеку становится легче, а не страшнее. Вторая — доводить начатое до конца: где другие бросают на середине, ты дотягиваешь до плода. Третья — слово: ты умеешь подобрать те слова, которые запоминаются и работают долго. Это настоящий дар, и он растёт с каждым годом.</p>
+  </div>
+  <div class="block-item">
+    <div class="tag">блок третий</div>
+    <h3>Теневая сторона</h3>
+    <p>У всякого огня есть тень. Твоя — в привычке отдавать больше, чем берёшь: ты слишком легко ставишь чужое удобство выше своего покоя и потом доить себя по капле не замечаешь. А ещё — держишь многое в себе: свои сомнения, свои усталости, свои «а вдруг». Факел, который светит всем и не оставляет света для себя, тускнеет. Это не упрёк — это просто карта: знай, где может тянуть.</p>
+  </div>
+  <div class="block-item">
+    <div class="tag">блок четвёртый</div>
+    <h3>Что стоит принять в себе</h3>
+    <p>Прими право на усталость. Огонь не обязан гореть круглосуточно, и твой свет не станет меньше от того, что ты иногда скажешь «мне нужно время для себя». Прими и то, что тебе не нужно всё успевать прорастать сразу: Ингуз зреет в своё время, и твои плоды никуда не денутся. Ты имеешь право быть не только опорой, но и человеком, на которого опираются.</p>
+  </div>
+  <div class="block-item">
+    <div class="tag">блок пятый</div>
+    <h3>Пожелание на год</h3>
+    <p>Пусть этот год будет годом твоего слова: скажи то, что давно носишь в себе, — хотя бы один раз, но вслух. Пусть в нём прорастёт что-то важное, что ты давно посеяла и почти забыла. И пусть твой огонь горит не на износ, а в удовольствие: свети — но и грей себя саму. Рунам, как видишь, есть что тебе пожелать.</p>
+  </div>
+</section>
 
-  <div class="footer">Код жизни на рунах · сделано с любовью</div>
+<!-- СЮРПРИЗ -->
+<section class="surprise reveal">
+  <h2>Код прочитан. Осталось последнее…</h2>
+  <button class="btn" id="letter-btn">Открыть письмо</button>
+  <div class="letter" id="letter">
+    <!-- РЕДАКТИРУЙ: твоё личное послесловие -->
+    <p>Здесь будет твоё письмо подруге.</p>
+    <p class="sign">— от меня</p>
+  </div>
+</section>
+
+<div class="footer">Код жизни на рунах · сделано с любовью</div>
 
 </div>
 
 <script>
-  // открытие скрытой части по кнопке «Разгадать личность»
-  var opened = false;
+  // выпадение трёх рун + открытие скрытой части после нажатия кнопки
   document.getElementById('reveal-btn').addEventListener('click', function(){
-    if (opened) return;
-    opened = true;
-    this.style.display = 'none';
-    document.querySelector('.gate p').textContent = '';
+    this.style.display='none';
+    document.querySelector('.gate p').textContent='';
     var secret = document.getElementById('secret');
     secret.classList.add('open');
-    document.getElementById('rune-drop').style.display = 'block';
-    document.querySelectorAll('.rune-card').forEach(function(card, i){
-      setTimeout(function(){ card.classList.add('shown'); }, 600 + i * 1200);
+    document.getElementById('rune-drop').style.display='block';
+    document.querySelectorAll('.rune-card').forEach(function(card,i){
+      setTimeout(function(){card.classList.add('shown')}, 600 + i*1200);
     });
-    setTimeout(function(){
-      secret.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    secret.scrollIntoView({ behavior: 'smooth' });
   });
   // открытие письма
   document.getElementById('letter-btn').addEventListener('click', function(){
-    this.style.display = 'none';
+    this.style.display='none';
     document.getElementById('letter').classList.add('open');
   });
   // появление блоков при прокрутке
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('visible'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
 </body>
 </html>
